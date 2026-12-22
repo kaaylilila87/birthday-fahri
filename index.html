@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e8f1f9">
+  <meta name="description" content="A little birthday scrapbook made with love.">
+  <title>Little Things About You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">THE MEMORY BOOK <span>№ 001</span></a>
+    <span class="top-note">A LITTLE KEEPSAKE</span>
+  </header>
+
+  <nav class="nav" aria-label="Navigasi scrapbook">
+    <a class="active" href="#home">01 · Cover</a>
+    <a href="#memories">02 · Memories</a>
+    <a href="#letter">03 · Letter</a>
+    <a href="#birthday">04 · Wish</a>
+    <a href="#secret">05 · Secret</a>
+  </nav>
+
+  <main>
+    <section class="page cover paper" id="home">
+      <p class="eyebrow">A SPECIAL EDITION · JUST FOR YOU</p>
+      <div class="cover-heading">
+        <span class="script">Little things</span>
+        <h1>about you.</h1>
+        <p class="eyebrow">A BIRTHDAY SCRAPBOOK</p>
+      </div>
+      <div class="cover-collage" aria-label="Kolase foto contoh">
+        <figure class="polaroid polaroid-one">
+          <img src="assets/images/photo-1.jpg" alt="Foto kenangan pertama" onerror="this.src='https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600&q=80'">
+          <figcaption>a beautiful day</figcaption>
+        </figure>
+        <figure class="polaroid polaroid-two">
+          <img src="assets/images/photo-2.jpg" alt="Foto kenangan kedua" onerror="this.src='https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600&q=80'">
+          <figcaption>little memories</figcaption>
+        </figure>
+        <span class="hand-heart">♡</span>
+      </div>
+      <p class="script cover-caption">made for my favorite person</p>
+      <p class="intro">A little collection of moments, words and wishes.</p>
+      <a class="primary-button" href="#memories">OPEN THE BOOK <span>↗</span></a>
+      <p class="footer-note">WITH LOVE · ALWAYS</p>
+      <span class="paper-tape tape-cover"></span>
+    </section>
+
+    <section class="page paper" id="memories">
+      <p class="eyebrow">CHAPTER ONE · PHOTOGRAPHS</p>
+      <h2>Our little memories.</h2>
+      <p class="section-intro">Some moments deserve a place on paper.</p>
+      <div class="photo-grid">
+        <figure class="polaroid tilt-left">
+          <img src="assets/images/photo-1.jpg" alt="Kenangan pertama">
+          <figcaption>somewhere in time</figcaption>
+        </figure>
+        <figure class="polaroid tilt-right lower">
+          <img src="assets/images/photo-2.jpg" alt="Kenangan kedua">
+          <figcaption>little happiness</figcaption>
+        </figure>
+        <figure class="polaroid tilt-right">
+          <img src="assets/images/photo-3.jpg" alt="Kenangan ketiga">
+          <figcaption>days to remember</figcaption>
+        </figure>
+        <figure class="polaroid tilt-left lower">
+          <img src="assets/images/photo-4.jpg" alt="Kenangan keempat">
+          <figcaption>our own little world</figcaption>
+        </figure>
+      </div>
+      <p class="script closing-line">more memories, more stories...</p>
+      <p class="small-note">Ganti foto contoh dengan foto kalian di folder assets/images.</p>
+    </section>
+
+    <section class="page paper" id="letter">
+      <p class="eyebrow">CHAPTER TWO · A HANDWRITTEN NOTE</p>
+      <h2>Words for you.</h2>
+      <p class="section-intro">There are things I want you to know.</p>
+      <div class="envelope-wrap">
+        <div class="envelope">
+          <span class="envelope-mark">✉</span>
+          <span class="script">For someone special</span>
+          <span class="envelope-caption">SEALED WITH LOVE</span>
+        </div>
+        <button class="primary-button" id="open-letter" type="button">UNFOLD THE LETTER</button>
+      </div>
+      <article class="letter paper-inset" id="letter-content" hidden>
+        <p class="eyebrow">DEAREST YOU,</p>
+        <p>Happy birthday to someone who makes ordinary days feel a little more special.</p>
+        <p>I hope this year brings you quiet happiness, exciting new beginnings, and so many reasons to be proud of yourself.</p>
+        <p>Thank you for being part of my little world. I hope you always remember how much you matter.</p>
+        <p class="script signature">with love, always.</p>
+      </article>
+    </section>
+
+    <section class="page paper" id="birthday">
+      <p class="eyebrow">CHAPTER THREE · YOUR SPECIAL DAY</p>
+      <h2>Make a wish.</h2>
+      <p class="section-intro">A new chapter begins today.</p>
+      <div class="cake-card paper-inset">
+        <div class="candles" id="candles" aria-label="Lilin ulang tahun">
+          <span class="candle"><i></i></span><span class="candle"><i></i></span><span class="candle"><i></i></span>
+        </div>
+        <div class="cake">
+          <div class="cake-top"><span>make a wish</span></div>
+          <div class="cake-bottom"></div>
+        </div>
+        <p class="script cake-caption">this day is all yours.</p>
+      </div>
+      <button class="primary-button" id="blow-candles" type="button">BLOW THE CANDLES</button>
+      <p class="small-note" id="wish-message" aria-live="polite">Close your eyes. Think of a wish.</p>
+      <button class="text-button" id="relight-candles" type="button">Light the candles again</button>
+    </section>
+
+    <section class="page paper" id="secret">
+      <p class="eyebrow">CHAPTER FOUR · SOMETHING HIDDEN</p>
+      <h2>A little secret.</h2>
+      <p class="section-intro">Not everything fits on the pages.</p>
+      <div class="secret-card paper-inset">
+        <p class="eyebrow">PRIVATE NOTE · ONLY FOR YOU</p>
+        <div class="lined-paper">
+          <p class="script secret-title">one last thing...</p>
+          <p class="secret-hint">Some words are waiting beneath this little paper.</p>
+          <button class="primary-button" id="reveal-secret" type="button">LIFT THE PAPER</button>
+        </div>
+        <div class="secret-message" id="secret-message" hidden>
+          <p class="script">You are my favorite story.</p>
+          <p>Out of all the little things life has given me, knowing you is one I will always treasure. Happy birthday. ♡</p>
+        </div>
+      </div>
+      <p class="script closing-line">keep this close to your heart.</p>
+    </section>
+  </main>
+
+  <aside class="music-player">
+    <div class="music-art">♫</div>
+    <div class="music-info"><strong>A song for you</strong><span id="music-status">Add your own soundtrack</span></div>
+    <button id="music-toggle" type="button" aria-label="Putar atau jeda musik">PLAY</button>
+    <audio id="birthday-audio" src="assets/music/birthday-song.mp3" loop preload="none"></audio>
+  </aside>
+  <footer class="site-footer">A LITTLE BOOK MADE WITH LOVE · 2026</footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
