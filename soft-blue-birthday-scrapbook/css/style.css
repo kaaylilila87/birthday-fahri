@@ -1,0 +1,674 @@
+
+/* ========================================
+   1. GLOBAL SETTINGS
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    /* WARNA UTAMA */
+    --ink: #405b78;
+    --muted: #8297ac;
+    --blue: #5d82a8;
+    --pale: #e8f1f9;
+    --line: #dce5ec;
+    --paper: #fbfaf6;
+}
+
+/* ========================================
+   2. BODY & GENERAL LAYOUT
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 24px 18px 40px;
+    background: var(--pale);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+}
+
+main {
+    max-width: 760px;
+    margin: auto;
+}
+
+.page {
+    position: relative;
+    margin: 0 auto 22px;
+    padding: clamp(24px, 5vw, 48px);
+    min-height: 430px;
+    scroll-margin-top: 20px;
+}
+
+/* ========================================
+   3. TOPBAR & NAVIGATION
+======================================== */
+
+.topbar {
+    max-width: 760px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.brand {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.brand span {
+    color: #8ba8c3;
+}
+
+.top-note {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.nav {
+    max-width: 760px;
+    margin: 0 auto 16px;
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 3px 1px 10px;
+    scrollbar-width: thin;
+}
+
+.nav a {
+    white-space: nowrap;
+    text-decoration: none;
+    border: 1px solid #c5d5e3;
+    border-radius: 30px;
+    padding: 9px 13px;
+    color: #607c99;
+    background: #f2f7fb;
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+.nav a.active,
+.nav a:hover {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+}
+
+/* ========================================
+   4. PAPER & TEXT STYLES
+======================================== */
+
+.paper {
+    background-color: var(--paper);
+    background-image: radial-gradient(#8e9eaa18 .65px, transparent .65px);
+    background-size: 8px 8px;
+    box-shadow: 0 7px 25px #536d8719;
+    border: 1px solid #e5e7e4;
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #8298ad;
+    text-transform: uppercase;
+}
+
+.script {
+    font-family: "Caveat", cursive;
+    font-weight: 500;
+}
+
+h1,
+h2 {
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+    font-style: italic;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 68px);
+    line-height: 1;
+    margin: 4px 0 14px;
+}
+
+h2 {
+    font-size: clamp(30px, 6vw, 43px);
+    margin: 12px 0 7px;
+}
+
+.intro,
+.section-intro {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* ========================================
+   5. COVER / HALAMAN PEMBUKA
+======================================== */
+
+.cover {
+    text-align: center;
+    overflow: hidden;
+    padding-top: 38px;
+    padding-bottom: 32px;
+}
+
+.cover-heading {
+    margin: 35px 0 12px;
+}
+
+.cover-heading .script {
+    font-size: clamp(42px, 8vw, 65px);
+    color: #6287ad;
+    line-height: 1;
+}
+
+.cover-collage {
+    height: 250px;
+    max-width: 420px;
+    margin: 35px auto 18px;
+    position: relative;
+}
+
+.cover-collage .polaroid {
+    position: absolute;
+    width: 47%;
+    max-width: 185px;
+}
+
+.polaroid-one {
+    left: 5%;
+    top: 20px;
+    transform: rotate(-8deg);
+}
+
+.polaroid-two {
+    right: 5%;
+    top: 4px;
+    transform: rotate(8deg);
+}
+
+.hand-heart {
+    position: absolute;
+    bottom: 2px;
+    left: 48%;
+    font-family: "Caveat";
+    font-size: 40px;
+    color: #7196b7;
+    transform: rotate(-12deg);
+}
+
+.cover-caption {
+    font-size: 26px;
+    margin: 8px 0 4px;
+}
+
+.footer-note {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #8ca0b3;
+    margin-top: 35px;
+}
+
+/* ========================================
+   6. POLAROID & PHOTO GALLERY
+======================================== */
+
+.polaroid {
+    background: #fff;
+    padding: 9px 9px 29px;
+    box-shadow: 0 5px 16px #536d8730;
+    position: relative;
+    margin: 0;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    display: block;
+    background: #dce8f2;
+}
+
+.polaroid figcaption {
+    font-family: "Caveat", cursive;
+    font-size: 17px;
+    text-align: center;
+    color: #66819b;
+    padding-top: 7px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 25px;
+    margin: 35px auto 0;
+    max-width: 480px;
+    padding: 0 12px;
+}
+
+.photo-grid .polaroid img {
+    height: clamp(125px, 25vw, 190px);
+}
+
+.photo-grid .polaroid:before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 38%;
+    width: 65px;
+    height: 17px;
+    background: #a8c5dfad;
+    transform: rotate(-5deg);
+    z-index: 2;
+}
+
+.tilt-left {
+    transform: rotate(-4deg);
+}
+
+.tilt-right {
+    transform: rotate(4deg);
+}
+
+.lower {
+    margin-top: 24px;
+}
+
+.closing-line {
+    text-align: center;
+    font-size: 25px;
+    color: #6789aa;
+    margin: 38px 0 8px;
+}
+
+.small-note {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    margin: 13px 0;
+}
+
+/* ========================================
+   7. BUTTONS
+======================================== */
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    border: 0;
+    background: var(--blue);
+    color: #fff;
+    padding: 13px 20px;
+    text-decoration: none;
+    font: 600 10px "DM Sans", sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.primary-button:hover {
+    background: #456b91;
+    transform: translateY(-2px);
+}
+
+.text-button {
+    display: block;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+    color: #718ba5;
+    margin: 14px auto;
+    font: 11px "DM Sans", sans-serif;
+    cursor: pointer;
+}
+
+/* ========================================
+   8. ENVELOPE & BIRTHDAY LETTER
+======================================== */
+
+.envelope-wrap {
+    text-align: center;
+    margin: 35px auto 20px;
+}
+
+.envelope {
+    width: min(100%, 340px);
+    height: 210px;
+    margin: 0 auto 24px;
+    background: #e5eef6;
+    border: 1px solid #c8d9e7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 7px 18px #536d8718;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(145deg, transparent 49.7%, #c6d9e9 50%, transparent 50.5%),
+        linear-gradient(215deg, transparent 49.7%, #c6d9e9 50%, transparent 50.5%);
+    pointer-events: none;
+}
+
+.envelope-mark {
+    font-size: 52px;
+    color: #7395b6;
+}
+
+.envelope .script {
+    font-size: 25px;
+}
+
+.envelope-caption {
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+    color: #8098ad;
+}
+
+.paper-inset {
+    background: #f5f7f5;
+    border: 1px solid #e1e5e2;
+    padding: 22px;
+    box-shadow: 0 4px 13px #536d8714;
+}
+
+.letter {
+    max-width: 520px;
+    margin: 25px auto 0;
+    font-family: "Playfair Display", serif;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.letter p:not(.eyebrow) {
+    border-bottom: 1px solid #e1e8eb;
+    padding-bottom: 12px;
+}
+
+.signature {
+    text-align: right;
+    font-size: 27px;
+    color: #6385a6;
+}
+
+/* ========================================
+   9. BIRTHDAY CAKE & CANDLES
+======================================== */
+
+.cake-card {
+    max-width: 360px;
+    margin: 35px auto 22px;
+    text-align: center;
+    padding: 35px 15px 24px;
+}
+
+.candles {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    height: 38px;
+    align-items: flex-end;
+}
+
+.candle {
+    height: 29px;
+    width: 9px;
+    background: repeating-linear-gradient(
+        0deg,
+        #fff 0 7px,
+        #a9c7e0 7px 14px
+    );
+    border-radius: 3px;
+    position: relative;
+}
+
+.candle i {
+    position: absolute;
+    top: -17px;
+    left: 1px;
+    width: 7px;
+    height: 13px;
+    background: #f0b86d;
+    border-radius: 70% 30% 60% 40%;
+    box-shadow: 0 0 12px #f4c77d;
+    animation: flicker .7s infinite alternate;
+}
+
+.candles.off .candle i {
+    display: none;
+}
+
+.cake {
+    width: 190px;
+    margin: 0 auto;
+}
+
+.cake-top {
+    height: 48px;
+    background: #c5d9eb;
+    border-radius: 12px 12px 5px 5px;
+    border-bottom: 5px solid #a8c3dc;
+    display: grid;
+    place-items: center;
+    color: #527597;
+    font-family: "Caveat";
+    font-size: 22px;
+}
+
+.cake-bottom {
+    height: 55px;
+    background: #edf3f8;
+    border-radius: 5px 5px 12px 12px;
+    border-bottom: 6px solid #c2d6e8;
+}
+
+.cake-caption {
+    font-size: 24px;
+    margin: 17px 0 0;
+}
+
+/* ANIMASI API LILIN */
+
+@keyframes flicker {
+    to {
+        transform: scale(.78);
+        opacity: .7;
+    }
+}
+
+/* ========================================
+   10. SECRET MESSAGE
+======================================== */
+
+.secret-card {
+    max-width: 460px;
+    margin: 35px auto 0;
+}
+
+.lined-paper {
+    margin-top: 18px;
+    padding: 22px 14px;
+    text-align: center;
+    background: repeating-linear-gradient(
+        to bottom,
+        #faf9f2 0,
+        #faf9f2 31px,
+        #dce5e9 32px
+    );
+    border: 1px solid #e2e2d9;
+}
+
+.secret-title {
+    font-size: 31px;
+    color: #6587a8;
+    margin: 0 0 7px;
+}
+
+.secret-hint {
+    font-size: 11px;
+    color: #8194a6;
+    margin: 0 0 20px;
+}
+
+.secret-message {
+    padding: 20px 10px;
+    text-align: center;
+    background: #e6eff7;
+    margin-top: 15px;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.secret-message .script {
+    font-size: 28px;
+    color: #587da2;
+}
+
+/* ========================================
+   11. BACKGROUND MUSIC PLAYER
+======================================== */
+
+.music-player {
+    max-width: 760px;
+    margin: 20px auto 0;
+    background: #f8fafb;
+    border: 1px solid #dce5ec;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.music-art {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #dce9f4;
+    color: #6687a6;
+    font-size: 21px;
+}
+
+.music-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+}
+
+.music-info span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.music-player button {
+    border: 0;
+    border-radius: 20px;
+    background: #dce9f4;
+    color: #526f8e;
+    padding: 9px 16px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+/* ========================================
+   12. FOOTER
+======================================== */
+
+.site-footer {
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #8095a9;
+    margin: 25px auto;
+}
+
+/* ========================================
+   13. HIDDEN ELEMENTS
+======================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   14. RESPONSIVE / MOBILE
+======================================== */
+
+@media (max-width: 520px) {
+
+    body {
+        padding: 14px 10px 30px;
+    }
+
+    .top-note {
+        font-size: 8px;
+    }
+
+    .page {
+        padding: 25px 19px;
+        min-height: 390px;
+    }
+
+    /* COVER */
+
+    .cover-collage {
+        height: 215px;
+    }
+
+    .cover-collage .polaroid {
+        width: 48%;
+    }
+
+    .cover-collage .polaroid img {
+        height: 125px;
+    }
+
+    /* PHOTO GALLERY */
+
+    .photo-grid {
+        gap: 28px 15px;
+        padding: 0 4px;
+    }
+
+    .photo-grid .polaroid {
+        padding: 7px 7px 23px;
+    }
+
+    .photo-grid .polaroid img {
+        height: 120px;
+    }
+
+    .photo-grid .polaroid figcaption {
+        font-size: 14px;
+    }
+
+    /* LETTER */
+
+    .paper-inset {
+        padding: 17px;
+    }
+}
